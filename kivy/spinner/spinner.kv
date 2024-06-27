@@ -1,0 +1,310 @@
+ScreenManager:
+    Screen:
+        name: "Menu"
+        FloatLayout:
+            padding: 5
+            spacing: 10
+            orientation: "vertical"
+            canvas:
+                Color:
+                    rgb:[0,0,0]
+                Rectangle:
+                    pos:self.pos
+                    size:self.size
+            Label:
+                text: "SPINNER"
+                font_size: 46
+                color: 1,1, 11/255,1
+                italic: True
+                size_hint: (None, None)
+                pos_hint: {'center_x': 0.5, 'center_y': 0.9}
+            Label:
+                text: "Esto es un spinner. El Spinner es un widget que proporciona una forma rápida de seleccionar un valor de un conjunto. En su estado predeterminado, un spinner muestra su valor actualmente seleccionado. Al tocar el spinner, se muestra un menú desplegable con todos los otros valores disponibles, entre los cuales el usuario puede seleccionar uno nuevo."
+                font_size: 24
+                color: 1,1,1,1
+                size_hint: (None, None)
+                text_size: root.width*0.9, None  
+                halign: "center"
+                pos_hint: {'center_x': 0.5, 'center_y': 0.7}
+            Spinner:
+                id: main_spinner
+                text: "Menu"
+                values: "Futbol","Materias","Lenguajes","Recetas"
+                size_hint:(None,None)
+                pos_hint: { 'center_x': .5,'center_y': .45 }
+                size: (150,50)
+                on_text: 
+                    root.transition.direction = "left"
+                    app.root.current = self.text                                
+
+    Screen:
+        name: "Recetas"
+        canvas:
+            Color:
+                rgba: 1, 0.7, 0.1, 0.8
+            Rectangle:
+                pos:self.pos
+                size:self.size
+        FloatLayout:
+            padding: dp(10)
+            spacing: 2
+            orientation: "vertical"
+
+            Label:
+                text: "Recetas"
+                font_size: sp(38)
+                bold: True
+                color: 0, 0, 0, 1
+                size_hint_y: None
+                height: self.texture_size[1]  # Ajustamos la altura según el tamaño del texto
+                pos_hint: { 'center_x': .5, 'top': 0.9 }  # Centramos verticalmente respecto al top
+
+            Label:
+                text: "Elija una receta"
+                font_size: sp(20)
+                color: 0.2, 0.2, 0.2, 0.7
+                size_hint_y: None
+                height: self.texture_size[1]
+                pos_hint: { 'center_x': .5, 'top': 0.8 }
+
+            Spinner:
+                id: receta_spinner
+                text: "Recetas"
+                values: "Pollo al disco", "Pizza casera", "Milanesas con pure", "Tallarines caseros"
+                size_hint: (0.6, 0.1)
+                pos_hint: { 'center_x': .5, 'top': 0.7 }
+                background_color: 0,0,0,1
+                on_text: 
+                    app.update_labels()
+                    nombre_label.opacity = 1
+                    ingredientes_label.opacity = 1
+                    paso_a_paso_label.opacity = 1
+                    porciones_label.opacity = 1
+                    duracion_label.opacity = 1
+
+            GridLayout:
+                cols: 1
+                spacing: dp(5)  # Usamos dp() para proporcionar un espaciado relativo
+                padding: dp(5)
+                size_hint_y: 0.6
+                height: root.height
+                pos_hint: { 'center_x': .5, 'top': 0.6 }
+
+                Label:
+                    id: nombre_label
+                    text: "Nombre:"
+                    opacity: 0
+                    halign: 'center'
+
+                Label:
+                    id: ingredientes_label
+                    text: "Ingredientes:"
+                    opacity: 0
+                    halign: 'center'
+
+                Label:
+                    id: paso_a_paso_label
+                    text: "Paso a paso:"
+                    opacity: 0
+                    halign: 'center'
+                    text_size: (root.width * 0.7, None)
+
+                Label:
+                    id: porciones_label
+                    text: "Porciones:"
+                    opacity: 0
+                    halign: 'center'
+
+                Label:
+                    id: duracion_label
+                    text: "Duracion:"
+                    opacity: 0
+                    halign: 'center'
+            Button:
+                id: back_button
+                text: "Atras"
+                size_hint: (None, None) 
+                size: (80,50) 
+                pos_hint: {'left': 1, 'bottom':1}
+                on_press:
+                    root.ids.main_spinner.text = "Menu"
+                    root.transition.direction = "down"
+                    app.root.current = "Menu"
+                                
+    Screen:    
+        name: "Lenguajes"
+        BoxLayout:
+            padding: 5
+            spacing: 5
+            orientation: "vertical"
+            canvas:
+                Color:
+                    rgba: 0, 1, 1, 0.4
+                Rectangle:
+                    pos:self.pos
+                    size:self.size
+            Label:
+                text: "Lenguajes"
+                font_size: 32
+                color: 0,0,0,1
+                pos_hint: { 'center_x': .5,'center_y': 0.9 }
+            Spinner:
+                id: lenguaje_spinner
+                text: "Lenguajes"
+                values: "Javascript", "Golang", "Python", "C#"
+                size_hint: (None,None)
+                pos_hint: { 'center_x': .5,'center_y': .5 }
+                size: (150,50)
+                on_text: 
+                    if self.text == 'Golang': label_nombreLenguaje.text = "Golang"; label_descripcionLenguaje.text = "Go es un lenguaje de programación concurrente y compilado inspirado en la sintaxis de C."
+                    elif self.text == 'Javascript': label_nombreLenguaje.text = "Javascript"; label_descripcionLenguaje.text = "JavaScript es un lenguaje de programación interpretado de alto nivel."
+                    elif self.text == 'Python': label_nombreLenguaje.text = "Python"; label_descripcionLenguaje.text = "Python es un lenguaje de programación interpretado de alto nivel y propósito general."
+                    elif self.text == 'C#': label_nombreLenguaje.text = "C#"; label_descripcionLenguaje.text = "C# es un lenguaje de programación multiparadigma desarrollado por Microsoft."
+            
+            BoxLayout:
+                orientation: "vertical"
+                canvas:
+                    Color:
+                        rgba: 0, 0.4, 1, 1
+                BoxLayout:
+                    orientation: "horizontal"
+                    Label:
+                        text: "Nombre: "
+                        font_size: 20
+                        color: 0,0,0,1
+                        pos_hint: {'center_x': 0.3, 'center_y': 0.7}
+                    Label:
+                        id: label_nombreLenguaje
+                        text: ""
+                        font_size: 20
+                        color: (0, 0, 0, 1)
+                        size_hint: (None, None)
+                        text_size: self.width, None  
+                        width: 380 
+                        halign: "left"
+                        pos_hint: {'center_x': 0, 'center_y': 0.7}
+                BoxLayout:
+                    orientation: "horizontal"
+                    Label:
+                        text: "Descripcion: "
+                        font_size: 20
+                        color: 0,0,0,1
+                        size_hint: (0.3, None)
+                        halign: "left"
+                    Label:
+                        id: label_descripcionLenguaje
+                        font_size: 16
+                        color: (0, 0, 0, 1)
+                        size_hint: (None, None)
+                        text_size: self.width, None  
+                        width: 380 
+                        halign: "left"
+                        pos_hint: { 'center_x': 0.2 }  # Mueve el Label más a la izquierda
+            Button:
+                id: back_button
+                text: "Atras"
+                size_hint: (None, None) 
+                size: (80,50) 
+                pos_hint: {'center_x': 0.1, 'center_y':0.1}
+                on_press:
+                    root.ids.main_spinner.text = "Menu"
+                    root.transition.direction = "down"
+                    app.root.current = "Menu"
+
+    Screen:
+        name: "Materias"
+        FloatLayout:
+            padding: 5
+            spacing: 7
+            orientation: "vertical"
+            canvas:
+                Color:
+                    rgba: 33/255, 51/255,86/255, 0.8
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Label:
+                text: "Materias"
+                font_size: 38
+                color: (1, 1, 1, 1)
+                bold: True
+                size_hint: (None, None)
+                pos_hint: {'center_x': 0.5, 'center_y': 0.8}
+            Spinner:
+                id: materia_spinner
+                text: "Selecciona una materia"
+                values: ["Matematica superior", "Gestion de datos", "Administracion de recursos"]
+                size_hint: (None, None)
+                color: 0,0,0,1
+                background_color: 1,0.9,1,1
+                pos_hint: {'center_x': 0.5, 'center_y': 0.7}
+                size: (225, 50)
+            Label:
+                text: "" + (materia_spinner.text if materia_spinner.text != 'Selecciona una materia' else 'Selecciona una materia para ver el resumen') + "\n" + ("Nivel: Tercer año \nDescripción: Matemática Superior se enfoca en conceptos avanzados de matemáticas que incluyen cálculo integral y diferencial, teoría de ecuaciones, análisis complejo y métodos numéricos. Está diseñada para profundizar los conocimientos matemáticos y desarrollar habilidades analíticas críticas necesarias en campos técnicos y científicos." if materia_spinner.text == "Matematica superior" else "Nivel: Tercer año (3er)\nDescripción: Gestión de Datos estudia los principios y técnicas para la gestión eficaz de datos. Incluye temas como bases de datos, almacenamiento y recuperación de información, seguridad de datos, y uso de sistemas de gestión de bases de datos. Los estudiantes aprenden a diseñar, implementar y gestionar sistemas de bases de datos eficientes y seguros." if materia_spinner.text == "Gestion de datos" else "Nivel: Cuarto año (4to)\nDescripción: Administración de Recursos cubre las estrategias y técnicas para la gestión eficiente de recursos en organizaciones. Se enfoca en la planificación, asignación y optimización de recursos humanos, financieros y materiales. Los estudiantes aprenden sobre la toma de decisiones estratégicas, gestión de proyectos y evaluación del desempeño organizacional." if materia_spinner.text == "Administracion de recursos" else "")
+                font_size: 20
+                color: (1, 1, 1, 1)
+                size_hint: (None, None)
+                size_hint_y: None
+                pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+                text_size: self.width, None  
+                height: self.texture_size[1] 
+                width: 400  # Ancho fijo
+            Button:
+                id: back_button
+                text: "Atras"
+                size_hint: (None, None) 
+                size: (80,50) 
+                pos_hint: {'center_x': 0.1, 'center_y':0.1}
+                on_press:
+                    root.ids.main_spinner.text = "Menu"
+                    root.transition.direction = "down"
+                    app.root.current = "Menu"
+
+    Screen:
+        name: "Futbol"
+        BoxLayout:
+            orientation: "vertical"
+            spacing: 5
+            canvas:
+                Color:
+                    rgba: 0, 1, 0.2, 0.2
+                Rectangle:
+                    pos:self.pos
+                    size:self.size
+            
+            Label:
+                text: "FÚTBOL"
+                font_size: "32sp"
+                bold: True
+                color: 0.8, 0.8, 0.8, 1
+                pos_hint: {'top':1}
+
+            Label:
+                text: "Seleccione un equipo:"
+                size_hint_y: None
+
+            Spinner:
+                id: spinner
+                text: "Equipos"
+                values: ["San Lorenzo", "Independiente", "River"]
+                background_color: (0, 1, 1, 1)      
+                size_hint: (None,None)            
+                size: (350,50)
+                pos_hint: { 'center_x': .5 ,'center_y': .5 }
+                on_text: info_label.text = "\n".join([f"{key}: {value}\n" for key, value in app.info_futbol[self.text].items()])
+
+            Label:
+                id: info_label
+                text: "Seleccione un equipo para ver su información..."
+                halign: "center"
+                multiline: True
+            Button:
+                id: back_button
+                text: "Atras"
+                size_hint: (None, None) 
+                size: (80,50) 
+                pos_hint: {'center_x': 0.1, 'center_y':0.2}
+                on_press:
+                    root.ids.main_spinner.text = "Menu"
+                    root.transition.direction = "down"
+                    app.root.current = "Menu"
